@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #070709;
+  --surface-card: #111114;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f5;
+  --text-muted: #71717a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle radial ambient glow at the top of the gallery */
+.ambient-glow {
+  background: radial-gradient(
+    60% 40% at 50% 0%,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(7, 7, 9, 0) 100%
+  );
+}
+
+/* Minimalist dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
