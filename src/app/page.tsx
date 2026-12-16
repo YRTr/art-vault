@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import GalleryHeader, { OrientationFilter } from "@/src/components/GalleryHeader";
-import { ARTWORKS, Category } from "@/src/data/artworks";
+import GalleryHeader, { OrientationFilter } from "@/components/GalleryHeader";
+import MasonryGallery from "@/components/MasonryGallery";
+import { ARTWORKS, Artwork, Category } from "@/data/artworks";
 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<Category>("All");
   const [selectedOrientation, setSelectedOrientation] =
     useState<OrientationFilter>("all");
+  const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
 
   const filteredArtworks = useMemo(() => {
     return ARTWORKS.filter((item) => {
@@ -20,6 +22,11 @@ export default function HomePage() {
     });
   }, [selectedCategory, selectedOrientation]);
 
+  const handleResetFilters = () => {
+    setSelectedCategory("All");
+    setSelectedOrientation("all");
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <GalleryHeader
@@ -31,29 +38,37 @@ export default function HomePage() {
         filteredCount={filteredArtworks.length}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-10">
-        <div className="mb-8">
-          <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-2">
-            Module 2 Verification
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12">
+        {/* Minimalist Hero Intro */}
+        <section className="mb-8 sm:mb-12 max-w-2xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500 mb-2">
+            Edition 01 // Digital Visual Vault
           </p>
           <h1 className="text-2xl sm:text-4xl font-light tracking-tight text-white">
-            High-resolution visual editions.
+            High-resolution worlds crafted for your screen.
           </h1>
-        </div>
+        </section>
 
-        {/* Temporary state preview until Module 3 builds the Masonry Grid */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#111114]/70 p-6 font-mono text-xs text-zinc-400 space-y-2">
-          <div>Active Category: <span className="text-white">{selectedCategory}</span></div>
-          <div>Active Orientation: <span className="text-white">{selectedOrientation}</span></div>
-          <div>
-            Matching Items:{" "}
-            <span className="text-white">
-              {filteredArtworks.length > 0
-                ? filteredArtworks.map((a) => a.title).join(", ")
-                : "None for this filter combination"}
-            </span>
+        {/* Masonry Gallery */}
+        <MasonryGallery
+          artworks={filteredArtworks}
+          onSelectArtwork={(art) => setSelectedArtwork(art)}
+          onResetFilters={handleResetFilters}
+        />
+
+        {/* Temporary indicator confirming card click before Module 4 Lightbox */}
+        {selectedArtwork && (
+          <div className="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-full bg-white text-black font-mono text-xs shadow-2xl flex items-center gap-3">
+            <span>Selected: {selectedArtwork.title}</span>
+            <button
+              type="button"
+              onClick={() => setSelectedArtwork(null)}
+              className="underline cursor-pointer"
+            >
+              Clear
+            </button>
           </div>
-        </div>
+        )}
       </main>
     </div>
   );
