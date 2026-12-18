@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import GalleryHeader, { OrientationFilter } from "@/components/GalleryHeader";
-import MasonryGallery from "@/components/MasonryGallery";
-import { ARTWORKS, Artwork, Category } from "@/data/artworks";
+import GalleryHeader, { OrientationFilter } from "@/src/components/GalleryHeader";
+import MasonryGallery from "@/src/components/MasonryGallery";
+import { ARTWORKS, Artwork, Category } from "@/src/data/artworks";
 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<Category>("All");
